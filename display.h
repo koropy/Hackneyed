@@ -10,4 +10,10 @@ void health(std::string entity,int remainingHealth);
 void mana(int remainingMana);
 }
 
+namespace initialQuantities{
+void charStats(int maxHealth, int totalMana,int AMajorCost,int CMinorCost);
+void bossStats(int bossHealth, int bossDmg);
+void intro();
+}
+
 #endif
