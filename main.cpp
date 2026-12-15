@@ -9,10 +9,10 @@ int attack(int atkChoice){
     if (atkChoice == 1){
         return baseCombat::remainingHealth(violinist::maxHealth, ano::baseDmg);
     }
-    else if (atkChoice == 2 && manaCombat::canCast(ano::totalMana, ano::AMajorCost) == true){
+    else if (atkChoice == 2 && manaCombat::canCast(ano::totalMana, ano::AMajorCost)){
         return manaCombat::spellResults(ano::AMajorDmg, violinist::maxHealth);
     }
-    else if (atkChoice == 3 && manaCombat::canCast(ano::totalMana, ano::CMinorCost) == true){
+    else if (atkChoice == 3 && manaCombat::canCast(ano::totalMana, ano::CMinorCost)){
         return manaCombat::spellResults(ano::CMinorDmg, violinist::maxHealth);
     }
     else return 0;
@@ -22,10 +22,10 @@ int manaConsumption(int atkChoice){
     if (atkChoice == 1){
         return ano::totalMana;
     }
-    else if (atkChoice == 2 && manaCombat::canCast(ano::totalMana, ano::AMajorCost) == true){
+    else if (atkChoice == 2 && manaCombat::canCast(ano::totalMana, ano::AMajorCost)){
         return manaCombat::remainingMana(ano::totalMana, ano::AMajorCost);
     }
-    else if (atkChoice == 3 && manaCombat::canCast(ano::totalMana, ano::CMinorCost) == true){
+    else if (atkChoice == 3 && manaCombat::canCast(ano::totalMana, ano::CMinorCost)){
         return manaCombat::remainingMana(ano::totalMana, ano::CMinorCost);
     }
     else return ano::totalMana;

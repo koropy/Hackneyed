@@ -1,6 +1,6 @@
 #include <iostream>
 #include "display.h"
-#include <string>
+#include <string_view>
 
 namespace displayCombat{
 void attackChoice(){
@@ -12,7 +12,7 @@ void attackChoice(){
 
 void invalidAtk(){
     std::cout<<"invalid option try again";
-    displayCombat::attackChoice;
+    attackChoice;
 }
 
 }
@@ -48,7 +48,7 @@ void playerDecision(int remainingMana, int remainingBossHealth){
     displayCombat::attackChoice();
 }
 
-void bossAttack(std::string entity, int charDmg){
+void bossAttack(std::string_view entity, int charDmg){
    std::cout<< entity << "attacked doing: " << charDmg << "\n"; 
 }
 
