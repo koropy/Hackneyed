@@ -2,14 +2,17 @@
 #define combat_h
 #include <string>
 
-namespace combat{
+namespace baseCombat{
 int remainingHealth(int Health, int Dmg);
+int baseAttackSelected(int attackChoice);
 }
 
 namespace manaCombat{
 bool canCast(int totalMana, int spellCost);
-int remainingMana(int totalMana, int spellCost, bool canCast);
-int spellResults(int dmg, int health, bool canCast);
+int remainingMana(int totalMana, int spellCost);
+int spellResults(int dmg, int health);
 }
+
+
 
 #endif

@@ -2,21 +2,21 @@
 #define characters_h
 
 namespace ano{
-int maxHealth{20};
-int baseDmg{10};
-int totalMana{100};
+extern int maxHealth;
+extern int baseDmg;
+extern int totalMana;
 
-int AMajorDmg{20};
-int AMajorCost{40};
-int CMinorDmg{10};
-int CMinorCost{20};
+extern int AMajorDmg;
+extern int AMajorCost;
+extern int CMinorDmg;
+extern int CMinorCost;
 
 }
 
 
 namespace violinist{
-int health{200};
-int baseDmg{5};
+extern int maxHealth;
+extern int baseDmg;
 }
 
 #endif 

@@ -2,26 +2,25 @@
 #include "display.h"
 #include <string>
 
-namespace display{
-void health(std::string entity, int remainingHealth){
-    std::cout<< entity << " remaining health: " << remainingHealth << "\n";
+namespace displayCombat{
+void attackChoice(){
+    std::cout<<"choose attack:\n"
+            <<"base attack == 1\n"
+            <<"AMajor attack == 2\n"
+            <<"CMinor attack == 3\n";
 }
 
-void dmg(std::string entity, int charDmg){
-    std::cout<< entity << " damage done: " << charDmg << "\n";
-}
-
-void mana(int remainingMana){
-    std::cout<< "Mana remaining: " << remainingMana << "\n";
+void invalidAtk(){
+    std::cout<<"invalid option try again";
+    displayCombat::attackChoice;
 }
 
 }
-
 
 
 namespace initialQuantities{
 void intro(){
-    std::cout<<"welcom to hackneyed\n";
+    std::cout<<"welcome to hackneyed\n";
 }
 
 void charStats(int maxHealth, int totalMana,int AMajorCost,int CMinorCost){
@@ -30,12 +29,36 @@ void charStats(int maxHealth, int totalMana,int AMajorCost,int CMinorCost){
         << "spell cost is\n" 
         << "AMajor: " << AMajorCost << "\n" 
         << "CMinor:" << CMinorCost << "\n";
+}
 
 }
 
-void bossStats(int bossHealth, int bossDmg){
+
+namespace eventSequences{
+void bossIntro(int bossHealth, int bossDmg){
     std::cout<< "beware boss stats\nhealth: " << bossHealth << "\n"
             << "damage: " << bossDmg << "\n";
+    displayCombat::attackChoice();
+}
+
+
+void playerDecision(int remainingMana, int remainingBossHealth){
+    std::cout<< "remaining mana " << remainingMana << "\n"
+            << "boss has " << remainingBossHealth << " healtth remaining \n";
+    displayCombat::attackChoice();
+}
+
+void bossAttack(std::string entity, int charDmg){
+   std::cout<< entity << "attacked doing: " << charDmg << "\n"; 
+}
+
+void victory(){
+    std::cout<< "boss has been defeated";
+}
+
+void defeat(){
+    std::cout<< "you have lost";
 }
 
 }
+

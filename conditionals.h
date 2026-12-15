@@ -4,6 +4,4 @@
 namespace entityHealth{
     bool aliveStatus(int charHealth);
 }
-
-
 #endif

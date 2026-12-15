@@ -2,18 +2,24 @@
 #define display_h
 #include <string>
 
-namespace display{
-void dmg(std::string entity,int charDmg);
-
-void health(std::string entity,int remainingHealth);
-
-void mana(int remainingMana);
+namespace displayCombat{
+void attackChoice();
+void invalidAtk();
 }
 
+
 namespace initialQuantities{
-void charStats(int maxHealth, int totalMana,int AMajorCost,int CMinorCost);
-void bossStats(int bossHealth, int bossDmg);
 void intro();
+void charStats(int maxHealth, int totalMana,int AMajorCost,int CMinorCost);
+}
+
+
+namespace eventSequences{
+void bossIntro(int bossHealth, int bossDmg);
+void playerDecision(int remainingMana, int remainingBossHealth);
+void bossAttack(std::string entity, int charDmg);
+void victory();
+void defeat();
 }
 
 #endif

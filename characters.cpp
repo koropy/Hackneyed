@@ -13,7 +13,7 @@ int CMinorCost{20};
 
 
 namespace violinist{
-int health{200};
+int maxHealth{200};
 int baseDmg{5};
 }
 
