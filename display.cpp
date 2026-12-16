@@ -11,7 +11,7 @@ void attackChoice(){
 }
 
 void invalidAtk(){
-    std::cout<<"invalid option try again";
+    std::cout<<"invalid option try again\n";
     attackChoice();
 }
 
@@ -48,22 +48,22 @@ std::cout<< "remaining mana " << remainingMana << "\n"
 }
 
 void playerDecision(int remainingMana, int remainingBossHealth, bool invalidAttack){
-    if (invalidAttack == true){
-        return displayCombat::invalidAtk();
+    if (invalidAttack){
+        displayCombat::invalidAtk();
     }
-    else return playerAtkResult(remainingMana, remainingBossHealth);
+    else playerAtkResult(remainingMana, remainingBossHealth);
 }
 
 void bossAttack(std::string_view entity, int charDmg){
-   std::cout<< entity << "attacked doing: " << charDmg << "\n"; 
+   std::cout<< entity << " attacked doing: " << charDmg << "\n"; 
 }
 
 void victory(){
-    std::cout<< "boss has been defeated";
+    std::cout<< "boss has been defeated\n";
 }
 
 void defeat(){
-    std::cout<< "you have lost";
+    std::cout<< "you have lost\n";
 }
 
 }

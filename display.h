@@ -1,6 +1,6 @@
 #ifndef display_h
 #define display_h
-#include <string>
+#include <string_view>
 
 namespace displayCombat{
 void attackChoice();

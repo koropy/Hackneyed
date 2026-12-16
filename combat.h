@@ -1,9 +1,7 @@
 #ifndef combat_h
 #define combat_h
-#include <string>
 
-#include "combat.h"
-#include <string>
+
 
 
 namespace baseCombat{

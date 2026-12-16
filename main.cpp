@@ -5,7 +5,8 @@
 #include "characters.h"
 
 
-int attack(int atkChoice){
+namespace {
+   int attack(int atkChoice){
     if (atkChoice == 1){
         return baseCombat::remainingHealth(violinist::maxHealth, ano::baseDmg);
     }
@@ -34,6 +35,7 @@ int manaConsumption(int atkChoice){
         return manaCombat::remainingMana(ano::totalMana, ano::CMinorCost);
     }
     else return ano::totalMana;
+} 
 }
 
 int main(){
@@ -44,12 +46,14 @@ eventSequences::bossIntro(violinist::maxHealth, violinist::baseDmg);
 
 int userInput{};
 std::cin>> userInput;
+
+
 int atkChoiceOne{baseCombat::baseAttackSelected(userInput)};
 int remainingMana{manaConsumption(atkChoiceOne)};
-int reminaingBossHealth{attack(atkChoiceOne)};
-int validAtk{invalidAttack(attack(atkChoiceOne))};
+int dmgDone{attack(atkChoiceOne)};
+bool invalidAtk{invalidAttack(dmgDone)};
 
-eventSequences::playerDecision(remainingMana,reminaingBossHealth,validAtk);
+eventSequences::playerDecision(remainingMana,dmgDone,invalidAtk);
 
 
 
