@@ -18,6 +18,11 @@ int attack(int atkChoice){
     else return 0;
 }
 
+bool invalidAttack(int attackReturn){
+    return attackReturn == 0;
+}
+
+
 int manaConsumption(int atkChoice){
     if (atkChoice == 1){
         return ano::totalMana;
@@ -40,8 +45,11 @@ eventSequences::bossIntro(violinist::maxHealth, violinist::baseDmg);
 int userInput{};
 std::cin>> userInput;
 int atkChoiceOne{baseCombat::baseAttackSelected(userInput)};
+int remainingMana{manaConsumption(atkChoiceOne)};
+int reminaingBossHealth{attack(atkChoiceOne)};
+int validAtk{invalidAttack(attack(atkChoiceOne))};
 
-eventSequences::playerDecision(manaConsumption(atkChoiceOne), attack(atkChoiceOne));
+eventSequences::playerDecision(remainingMana,reminaingBossHealth,validAtk);
 
 
 

@@ -16,10 +16,12 @@ void charStats(int maxHealth, int totalMana,int AMajorCost,int CMinorCost);
 
 namespace eventSequences{
 void bossIntro(int bossHealth, int bossDmg);
-void playerDecision(int remainingMana, int remainingBossHealth);
-void bossAttack(std::string entity, int charDmg);
+void playerAtkResult(int remainingMana, int remainingBossHealth);
+void playerDecision(int remainingMana, int remainingBossHealth, bool invalidAttack);
+void bossAttack(std::string_view entity, int charDmg);
 void victory();
 void defeat();
 }
+
 
 #endif

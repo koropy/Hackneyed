@@ -12,7 +12,7 @@ void attackChoice(){
 
 void invalidAtk(){
     std::cout<<"invalid option try again";
-    attackChoice;
+    attackChoice();
 }
 
 }
@@ -41,11 +41,17 @@ void bossIntro(int bossHealth, int bossDmg){
     displayCombat::attackChoice();
 }
 
-
-void playerDecision(int remainingMana, int remainingBossHealth){
-    std::cout<< "remaining mana " << remainingMana << "\n"
-            << "boss has " << remainingBossHealth << " healtth remaining \n";
+void playerAtkResult(int remainingMana, int remainingBossHealth){
+std::cout<< "remaining mana " << remainingMana << "\n"
+        << "boss has " << remainingBossHealth << " health remaining \n";
     displayCombat::attackChoice();
+}
+
+void playerDecision(int remainingMana, int remainingBossHealth, bool invalidAttack){
+    if (invalidAttack == true){
+        return displayCombat::invalidAtk();
+    }
+    else return playerAtkResult(remainingMana, remainingBossHealth);
 }
 
 void bossAttack(std::string_view entity, int charDmg){
