@@ -18,7 +18,7 @@ namespace eventSequences{
 void bossIntro(int bossHealth, int bossDmg);
 void playerAtkResult(int remainingMana, int remainingBossHealth);
 void playerDecision(int remainingMana, int remainingBossHealth, bool invalidAttack);
-void bossAttack(std::string_view entity, int charDmg);
+void bossAttack(std::string_view entity, int charDmg, int anoHealth);
 void victory();
 void defeat();
 }

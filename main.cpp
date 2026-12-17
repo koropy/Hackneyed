@@ -6,36 +6,45 @@
 
 
 namespace {
-   int attack(int atkChoice){
-    if (atkChoice == 1){
-        return baseCombat::remainingHealth(violinist::maxHealth, ano::baseDmg);
-    }
-    else if (atkChoice == 2 && manaCombat::canCast(ano::totalMana, ano::AMajorCost)){
-        return manaCombat::spellResults(ano::AMajorDmg, violinist::maxHealth);
-    }
-    else if (atkChoice == 3 && manaCombat::canCast(ano::totalMana, ano::CMinorCost)){
-        return manaCombat::spellResults(ano::CMinorDmg, violinist::maxHealth);
-    }
-    else return 0;
+int attack(int atkChoice, int updatedHealth, int updatedMana){
+switch (atkChoice){
+    case 1:
+        return baseCombat::remainingHealth(updatedHealth, ano::baseDmg);
+    case 2:
+        if (manaCombat::canCast(updatedMana, ano::AMajorCost))
+            return manaCombat::spellResults(ano::AMajorDmg, updatedHealth);
+        break;
+    case 3:
+        if (manaCombat::canCast(updatedMana, ano::CMinorCost))
+            return manaCombat::spellResults(ano::CMinorDmg, updatedHealth);
+        break;
+    default:
+        break;
+}
+return 1000;
 }
 
 bool invalidAttack(int attackReturn){
-    return attackReturn == 0;
+    return attackReturn == 1000;
 }
 
-
-int manaConsumption(int atkChoice){
-    if (atkChoice == 1){
-        return ano::totalMana;
+int manaConsumption(int atkChoice, int updatedMana){
+    switch(atkChoice){
+        case 1: 
+            return updatedMana;
+        case 2: 
+            if (manaCombat::canCast(updatedMana,ano::AMajorCost))
+                return manaCombat::remainingMana(updatedMana, ano::AMajorCost);
+            break;
+        case 3: 
+            if (manaCombat::canCast(updatedMana, ano::CMinorCost))
+                return manaCombat::remainingMana(updatedMana, ano::CMinorCost);
+            break;
+        default:
+                break;
     }
-    else if (atkChoice == 2 && manaCombat::canCast(ano::totalMana, ano::AMajorCost)){
-        return manaCombat::remainingMana(ano::totalMana, ano::AMajorCost);
-    }
-    else if (atkChoice == 3 && manaCombat::canCast(ano::totalMana, ano::CMinorCost)){
-        return manaCombat::remainingMana(ano::totalMana, ano::CMinorCost);
-    }
-    else return ano::totalMana;
-} 
+return updatedMana;
+}
 }
 
 int main(){
@@ -44,17 +53,46 @@ initialQuantities::intro();
 initialQuantities::charStats(ano::maxHealth, ano::totalMana, ano::AMajorCost, ano::CMinorCost);
 eventSequences::bossIntro(violinist::maxHealth, violinist::baseDmg);
 
+int anoHealth{ano::maxHealth};
+int violinistHealth{violinist::maxHealth};
+int totalMana{ano::totalMana};
+int updatedMana{};
+
+
+while (entityHealth::aliveStatus(anoHealth) && entityHealth::aliveStatus(violinistHealth)){
+int dmgDone{};
+bool invalidAtk{}; 
+
+do {
+displayCombat::attackChoice();
 int userInput{};
 std::cin>> userInput;
 
+int atkChoice{baseCombat::baseAttackSelected(userInput)};
+updatedMana = manaConsumption(atkChoice,totalMana);
+dmgDone = attack(atkChoice, violinistHealth, totalMana);
+invalidAtk = invalidAttack(dmgDone);
 
-int atkChoiceOne{baseCombat::baseAttackSelected(userInput)};
-int remainingMana{manaConsumption(atkChoiceOne)};
-int dmgDone{attack(atkChoiceOne)};
-bool invalidAtk{invalidAttack(dmgDone)};
 
-eventSequences::playerDecision(remainingMana,dmgDone,invalidAtk);
+eventSequences::playerDecision(updatedMana,dmgDone,invalidAtk);
+} while(invalidAtk);
 
+totalMana = updatedMana;
+violinistHealth = dmgDone;
+if (violinistHealth <= 0){
+
+    eventSequences::victory();
+    break;
+}
+
+anoHealth -= violinist::baseDmg;
+eventSequences::bossAttack(violinist::name, violinist::baseDmg, anoHealth);
+if (anoHealth <= 0){
+    eventSequences::defeat();
+    break;
+}
+
+}
 
 
 

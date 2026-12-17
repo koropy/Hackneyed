@@ -12,7 +12,6 @@ void attackChoice(){
 
 void invalidAtk(){
     std::cout<<"invalid option try again\n";
-    attackChoice();
 }
 
 }
@@ -38,13 +37,11 @@ namespace eventSequences{
 void bossIntro(int bossHealth, int bossDmg){
     std::cout<< "beware boss stats\nhealth: " << bossHealth << "\n"
             << "damage: " << bossDmg << "\n";
-    displayCombat::attackChoice();
 }
 
 void playerAtkResult(int remainingMana, int remainingBossHealth){
 std::cout<< "remaining mana " << remainingMana << "\n"
         << "boss has " << remainingBossHealth << " health remaining \n";
-    displayCombat::attackChoice();
 }
 
 void playerDecision(int remainingMana, int remainingBossHealth, bool invalidAttack){
@@ -54,8 +51,9 @@ void playerDecision(int remainingMana, int remainingBossHealth, bool invalidAtta
     else playerAtkResult(remainingMana, remainingBossHealth);
 }
 
-void bossAttack(std::string_view entity, int charDmg){
-   std::cout<< entity << " attacked doing: " << charDmg << "\n"; 
+void bossAttack(std::string_view entity, int charDmg, int anoHealth){
+   std::cout<< entity << " attacked doing: " << charDmg << "\nyou have " << anoHealth << " health remaining \n"; 
+
 }
 
 void victory(){
