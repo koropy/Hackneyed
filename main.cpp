@@ -3,7 +3,7 @@
 #include "display.h"
 #include "conditionals.h"
 #include "characters.h"
-
+#include <limits>
 
 namespace {
 int attack(int atkChoice, int updatedHealth, int updatedMana){
@@ -21,11 +21,11 @@ switch (atkChoice){
     default:
         break;
 }
-return 1000;
+return failure::check;
 }
 
 bool invalidAttack(int attackReturn){
-    return attackReturn == 1000;
+    return attackReturn == failure::check;
 }
 
 int manaConsumption(int atkChoice, int updatedMana){
@@ -65,8 +65,16 @@ bool invalidAtk{};
 
 do {
 displayCombat::attackChoice();
+
 int userInput{};
 std::cin>> userInput;
+if (std::cin.eof()) {
+    return 0;              
+}
+if (!std::cin){
+    std::cin.clear();
+}  
+std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n'); 
 
 int atkChoice{baseCombat::baseAttackSelected(userInput)};
 updatedMana = manaConsumption(atkChoice,totalMana);
