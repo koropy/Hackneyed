@@ -24,6 +24,13 @@ void healthCounter(int characterHealth){
 }
 }
 
+void healthPercent(int maxHealth, int remainingHealth){
+    int percent{static_cast<int>(static_cast<double>(remainingHealth)/maxHealth * 100)};
+    std::cout<< "(" << percent << "%)\n";
+}
+
+
+
 }
 
 
@@ -35,11 +42,11 @@ void intro(){
 void charStats(int maxHealth, int totalMana,int AMajorCost,int CMinorCost){
     std::cout<< "your characters stats\nhealth: ";
     displayCombat::healthCounter(maxHealth);
-    std::cout<< " (" << maxHealth << ")\n"
-        << "total mana: " << totalMana << "\n" 
-        << "spell cost is\n" 
-        << "AMajor: " << AMajorCost << "\n" 
-        << "CMinor:" << CMinorCost << "\n";
+    displayCombat::healthPercent(maxHealth,maxHealth);
+    std::cout<< "total mana: " << totalMana << "\n" 
+            << "spell cost is\n" 
+            << "AMajor: " << AMajorCost << "\n" 
+            << "CMinor:" << CMinorCost << "\n";
 }
 
 }
@@ -49,31 +56,32 @@ namespace eventSequences{
 void bossIntro(int bossHealth, int bossDmg){
     std::cout<< "beware boss stats\nhealth:";
     displayCombat::healthCounter(bossHealth);
-    std::cout<< " (" << bossHealth << ")\n" << "damage: " << bossDmg << "\n";
+    displayCombat::healthPercent(bossHealth,bossHealth);
+    std::cout<< "damage: " << bossDmg << "\n";
 }
 
-void playerAtkResult(int remainingMana, int remainingBossHealth){
+void playerAtkResult(int remainingMana, int remainingBossHealth, int bossMax){
     std::cout<< "remaining mana " << remainingMana << "\n"
         << "boss health:"; 
     displayCombat::healthCounter(remainingBossHealth); 
-    std::cout<< " (" <<remainingBossHealth << ") health remaining \n";
+    displayCombat::healthPercent(bossMax,remainingBossHealth);
 }
 
 
-void playerDecision(int remainingMana, int remainingBossHealth, bool invalidAttack, bool noMana){
+void playerDecision(int remainingMana, int remainingBossHealth, bool invalidAttack, bool noMana, int bossMax){
     if (invalidAttack){
         displayCombat::invalidAtk();
     }
     else if (noMana){
         displayCombat::noMana();
     }
-    else playerAtkResult(remainingMana, remainingBossHealth);
+    else playerAtkResult(remainingMana, remainingBossHealth,bossMax);
 }
 
-void bossAttack(std::string_view entity, int charDmg, int anoHealth){
+void bossAttack(std::string_view entity, int charDmg, int anoHealth, int anoMax){
    std::cout<< entity << " attacked doing: " << charDmg << "\nAno Health: ";
    displayCombat::healthCounter(anoHealth);
-    std::cout << " (" << anoHealth << ") \n"; 
+   displayCombat::healthPercent(anoMax,anoHealth);
 }
 
 void victory(){

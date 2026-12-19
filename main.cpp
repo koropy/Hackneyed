@@ -89,7 +89,7 @@ invalidAtk = invalidAttack(dmgDone);
 noMana = manaFail(dmgDone);
 
 
-eventSequences::playerDecision(updatedMana,dmgDone,invalidAtk, noMana);
+eventSequences::playerDecision(updatedMana,dmgDone,invalidAtk, noMana, violinist::maxHealth);
 } while(invalidAtk || noMana);
 
 totalMana = updatedMana;
@@ -100,7 +100,7 @@ if (violinistHealth <= 0){
 }
 
 anoHealth -= violinist::baseDmg;
-eventSequences::bossAttack(violinist::name, violinist::baseDmg, anoHealth);
+eventSequences::bossAttack(violinist::name, violinist::baseDmg, anoHealth, ano::maxHealth);
 if (anoHealth <= 0){
     eventSequences::defeat();
     break;
