@@ -1,5 +1,6 @@
 #include <iostream>
 #include "display.h"
+#include "conditionals.h"
 #include <string_view>
 
 namespace displayCombat{
@@ -25,7 +26,8 @@ void healthCounter(int characterHealth){
 }
 
 void healthPercent(int maxHealth, int remainingHealth){
-    int percent{static_cast<int>(static_cast<double>(remainingHealth)/maxHealth * 100)};
+    int health{entityHealth::minimumHealth(remainingHealth)};
+    int percent{static_cast<int>(static_cast<double>(health)/maxHealth * 100)};
     std::cout<< "(" << percent << "%)\n";
 }
 
