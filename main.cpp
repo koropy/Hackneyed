@@ -6,17 +6,24 @@
 #include <limits>
 
 namespace {
-int attack(int atkChoice, int updatedHealth, int updatedMana){
+int attack(int atkChoice, int& updatedHealth, int& updatedMana){
 switch (atkChoice){
     case 1:
-        return baseCombat::remainingHealth(updatedHealth, ano::baseDmg);
+        updatedHealth = baseCombat::remainingHealth(updatedHealth, ano::baseDmg);
+        return 0;
     case 2:
-        if (manaCombat::canCast(updatedMana, ano::AMajorCost))
-            return manaCombat::spellResults(ano::AMajorDmg, updatedHealth);
-            else return failure::mana;
+        if (manaCombat::canCast(updatedMana, ano::AMajorCost)){
+            updatedHealth = manaCombat::spellResults(ano::AMajorDmg, updatedHealth);
+            updatedMana = manaCombat::remainingMana(updatedMana, ano::AMajorCost);
+            return 0;
+        }
+        else return failure::mana;
     case 3:
-        if (manaCombat::canCast(updatedMana, ano::CMinorCost))
-            return manaCombat::spellResults(ano::CMinorDmg, updatedHealth);
+        if (manaCombat::canCast(updatedMana, ano::CMinorCost)){
+            updatedHealth = manaCombat::spellResults(ano::CMinorDmg, updatedHealth);
+            updatedMana = manaCombat::remainingMana(updatedMana, ano::CMinorCost);
+            return 0;
+        }
         else return failure::mana;
     default:
         break;
@@ -32,23 +39,8 @@ bool manaFail(int attackReturn){
     return attackReturn == failure::mana;
 };
 
-int manaConsumption(int atkChoice, int updatedMana){
-    switch(atkChoice){
-        case 1: 
-            return updatedMana;
-        case 2: 
-            if (manaCombat::canCast(updatedMana,ano::AMajorCost))
-                return manaCombat::remainingMana(updatedMana, ano::AMajorCost);
-            break;
-        case 3: 
-            if (manaCombat::canCast(updatedMana, ano::CMinorCost))
-                return manaCombat::remainingMana(updatedMana, ano::CMinorCost);
-            break;
-        default:
-            break;
-    }
-return updatedMana;
-}
+
+
 }
 
 int main(){
@@ -60,11 +52,10 @@ eventSequences::bossIntro(violinist::maxHealth, violinist::baseDmg);
 int anoHealth{ano::maxHealth};
 int violinistHealth{violinist::maxHealth};
 int totalMana{ano::totalMana};
-int updatedMana{};
+
 
 //game loop 
 while (entityHealth::aliveStatus(anoHealth) && entityHealth::aliveStatus(violinistHealth)){
-int dmgDone{};
 bool invalidAtk{}; 
 bool noMana{};
 
@@ -83,17 +74,15 @@ if (!std::cin){
 std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n'); 
 
 int atkChoice{baseCombat::baseAttackSelected(userInput)};
-updatedMana = manaConsumption(atkChoice,totalMana);
-dmgDone = attack(atkChoice, violinistHealth, totalMana);
-invalidAtk = invalidAttack(dmgDone);
-noMana = manaFail(dmgDone);
+int atk = attack(atkChoice, violinistHealth, totalMana);
+invalidAtk = invalidAttack(atk);
+noMana = manaFail(atk);
 
 
-eventSequences::playerDecision(updatedMana,dmgDone,invalidAtk, noMana, violinist::maxHealth);
+eventSequences::playerDecision(totalMana,violinistHealth,invalidAtk, noMana, violinist::maxHealth);
 } while(invalidAtk || noMana);
 
-totalMana = updatedMana;
-violinistHealth = dmgDone;
+
 if (violinistHealth <= 0){
     eventSequences::victory();
     break;
@@ -107,10 +96,6 @@ if (anoHealth <= 0){
 }
 
 }
-
-
-
-    
 
 return 0;
 }
