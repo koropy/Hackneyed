@@ -6,40 +6,30 @@
 #include <limits>
 
 namespace {
-int attack(int atkChoice, int& updatedHealth, int& updatedMana){
-switch (atkChoice){
-    case 1:
+attackSuccess attack(attackSelect choice, int& updatedHealth, int& updatedMana){
+switch (choice){
+    case attackSelect::baseAttack:
         updatedHealth = baseCombat::remainingHealth(updatedHealth, ano::baseDmg);
-        return 0;
-    case 2:
+        return attackSuccess::atkWorks;
+    case attackSelect::AMajor:
         if (manaCombat::canCast(updatedMana, ano::AMajorCost)){
             updatedHealth = manaCombat::spellResults(ano::AMajorDmg, updatedHealth);
             updatedMana = manaCombat::remainingMana(updatedMana, ano::AMajorCost);
-            return 0;
+            return attackSuccess::atkWorks;
         }
-        else return failure::mana;
-    case 3:
+        else return attackSuccess::noMana;
+    case attackSelect::CMinor:
         if (manaCombat::canCast(updatedMana, ano::CMinorCost)){
             updatedHealth = manaCombat::spellResults(ano::CMinorDmg, updatedHealth);
             updatedMana = manaCombat::remainingMana(updatedMana, ano::CMinorCost);
-            return 0;
+            return attackSuccess::atkWorks;
         }
-        else return failure::mana;
+        else return attackSuccess::noMana;
     default:
         break;
 }
-return failure::check;
+return attackSuccess::atkFail;
 }
-
-bool invalidAttack(int attackReturn){
-    return attackReturn == failure::check;
-}
-
-bool manaFail(int attackReturn){
-    return attackReturn == failure::mana;
-};
-
-
 
 }
 
@@ -56,15 +46,16 @@ int totalMana{ano::totalMana};
 
 //game loop 
 while (entityHealth::aliveStatus(anoHealth) && entityHealth::aliveStatus(violinistHealth)){
-bool invalidAtk{}; 
+bool invalidAtk{};
 bool noMana{};
-
 do {
 // player attack selection
 displayCombat::attackChoice();
 
 int userInput{};
 std::cin>> userInput;
+int atkChoice{baseCombat::baseAttackSelected(userInput)};
+attackSelect choice{static_cast<attackSelect>(atkChoice)};
 if (std::cin.eof()) {
     return 0;              
 }
@@ -73,10 +64,9 @@ if (!std::cin){
 }  
 std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n'); 
 
-int atkChoice{baseCombat::baseAttackSelected(userInput)};
-int atk = attack(atkChoice, violinistHealth, totalMana);
-invalidAtk = invalidAttack(atk);
-noMana = manaFail(atk);
+attackSuccess atk{attack(choice, violinistHealth, totalMana)};
+invalidAtk = atk == attackSuccess::atkFail; 
+noMana = atk == attackSuccess::noMana;
 
 
 eventSequences::playerDecision(totalMana,violinistHealth,invalidAtk, noMana, violinist::maxHealth);

@@ -2,10 +2,6 @@
 #define characters_h
 #include <string_view>
 
-namespace failure{
-inline constexpr int check{1000};
-inline constexpr int mana(-999);
-}
 
 namespace ano{
 inline constexpr int maxHealth{4};
