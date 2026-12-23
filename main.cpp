@@ -34,18 +34,17 @@ return attackSuccess::atkFail;
 }
 
 int main(){
+characterArchetype ano{ano::name, ano::maxHealth, ano::maxHealth, ano::baseDmg, ano::AMajorDmg, ano::CMinorDmg, 
+                    ano::AMajorCost, ano::CMinorCost, ano::totalMana, ano::totalMana};
+characterArchetype violinist{violinist::name, violinist::maxHealth, violinist::maxHealth, violinist::baseDmg};
+
 //game introduction
 initialQuantities::intro();
-initialQuantities::charStats(ano::maxHealth, ano::totalMana, ano::AMajorCost, ano::CMinorCost);
-eventSequences::bossIntro(violinist::maxHealth, violinist::baseDmg);
-
-int anoHealth{ano::maxHealth};
-int violinistHealth{violinist::maxHealth};
-int totalMana{ano::totalMana};
-
+initialQuantities::charStats(ano.maxHealth, ano.totalMana, ano.skillTwoCost, ano.skillThreeCost);
+eventSequences::bossIntro(violinist.maxHealth, violinist.baseDmg);
 
 //game loop 
-while (entityHealth::aliveStatus(anoHealth) && entityHealth::aliveStatus(violinistHealth)){
+while (entityHealth::aliveStatus(ano.remainingHealth) && entityHealth::aliveStatus(violinist.remainingHealth)){
 bool invalidAtk{};
 bool noMana{};
 do {
@@ -64,23 +63,23 @@ if (!std::cin){
 }  
 std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n'); 
 
-attackSuccess atk{attack(choice, violinistHealth, totalMana)};
+attackSuccess atk{attack(choice, violinist.remainingHealth, ano.remainingMana)};
 invalidAtk = atk == attackSuccess::atkFail; 
 noMana = atk == attackSuccess::noMana;
 
 
-eventSequences::playerDecision(totalMana,violinistHealth,invalidAtk, noMana, violinist::maxHealth);
+eventSequences::playerDecision(ano.remainingMana,violinist.remainingHealth,invalidAtk, noMana, violinist::maxHealth);
 } while(invalidAtk || noMana);
 
 
-if (violinistHealth <= 0){
+if (violinist.remainingHealth <= 0){
     eventSequences::victory();
     break;
 }
 
-anoHealth -= violinist::baseDmg;
-eventSequences::bossAttack(violinist::name, violinist::baseDmg, anoHealth, ano::maxHealth);
-if (anoHealth <= 0){
+ano.remainingHealth -= violinist.baseDmg;
+eventSequences::bossAttack(violinist.name, violinist.baseDmg, ano.remainingHealth, ano.maxHealth);
+if (ano.remainingHealth <= 0){
     eventSequences::defeat();
     break;
 }

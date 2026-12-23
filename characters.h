@@ -29,5 +29,19 @@ static_assert(maxHealth > 0);
 
 }
 
+struct characterArchetype{
+std::string_view name{};
+int maxHealth{};
+int remainingHealth{};
+int baseDmg{};
+int skillTwoDmg{};
+int skillThreeDmg{};
+int skillTwoCost{};
+int skillThreeCost{};
+int totalMana{};
+int remainingMana{};
+};
+
+
 
 #endif 
