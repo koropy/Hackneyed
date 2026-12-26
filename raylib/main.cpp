@@ -9,13 +9,14 @@ int main(){
     screen::properties();
     Rectangle ano{400,225,100,150};
     Rectangle violinist{1600, 800, 100, 150};
+    float veloctiy{};
     
     while (!WindowShouldClose()){
         BeginDrawing();
         ClearBackground(RAYWHITE); 
          
         movement::basics(ano); 
-        movement::gravity(ano);   
+        movement::gravity(ano, veloctiy);   
         screen::borders(ano); 
 
         DrawRectangleRec (ano, BLACK);

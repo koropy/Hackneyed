@@ -24,8 +24,11 @@ void basics(Rectangle& character){
     }
 }
 
-void gravity(Rectangle& character){
+void gravity(Rectangle& character, float& velocity){
+    float time{GetFrameTime()};
     float gravity{10.0f};
-    character.y += gravity;
+    float acceleration{gravity * time};
+    velocity = velocity + acceleration;
+    character.y += velocity;
 }
 }

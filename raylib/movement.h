@@ -3,7 +3,7 @@
 
 namespace movement{
 void basics(Rectangle& character);
-void gravity(Rectangle& character);
+void gravity(Rectangle& character, float& velocity);
 }
 
 
